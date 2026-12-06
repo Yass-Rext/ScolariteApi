@@ -2,15 +2,26 @@ spring:
   application:
     name: ept-scolarite-api
   datasource:
-    url: jdbc:mysql://localhost:3306/milia_scolarite
-    username: root
-    password: passer123
+    url: jdbc:mysql://localhost:3306/${DB_NAME:milia_scolarite}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: create
     show-sql: true
+
+  profiles:
+    active:
+      - ${SCOLARITE_RUN_ENV}
+      - ${SCOLARITE_DB_ENV}
 server:
-  port: 8090
+  port: 8080
 
 
+logging:
+  level:
+    root: warn
+    sn:
+      edu:
+        ept: trace

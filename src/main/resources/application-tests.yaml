@@ -1,0 +1,11 @@
+
+
+
+tests:
+  nbEtudiants: 1000
+
+scolarite:
+  responsable:
+    prenom: Yassarou
+    nom: Diallo
+    email: diallo@ept.edu.sn
