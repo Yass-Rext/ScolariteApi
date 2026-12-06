@@ -1,5 +1,6 @@
 package sn.edu.ept.milia.ScolariteApi.entities;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,6 +12,9 @@ import java.time.LocalDateTime;
 @Setter
 @Entity
 public class Etudiant {
+    @Schema(
+            description = "identifiant de l'étudiant doit etre unique"
+    )
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -24,8 +28,30 @@ public class Etudiant {
     @Enumerated(EnumType.STRING)
     private Genre genre;
 
+    @Schema(
+            description = "Numero de telephone d'un étudiant ou de ces parents",
+            example = "+221782445654"
+    )
+    private String telephone;
+
     private LocalDate dateNaissance;
 
     private LocalDateTime dateModification;
 
+    private Boolean isSenegalais;
+
+    @Override
+    public String toString() {
+        return "Etudiant{" +
+                "id=" + id +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", adresse='" + adresse + '\'' +
+                ", genre=" + genre +
+                ", telephone='" + telephone + '\'' +
+                ", dateNaissance=" + dateNaissance +
+                ", dateModification=" + dateModification +
+                ", isSenegalais=" + isSenegalais +
+                '}';
+    }
 }
