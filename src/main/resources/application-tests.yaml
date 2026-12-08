@@ -1,10 +1,11 @@
 
 
 
-tests:
-  nbEtudiants: 1000
-
 scolarite:
+  generation:
+    nb-etudiants: ${NB_ETUDIANTS:1000}
+    taux-homme: ${TAUX_HOMME:0.45}
+    taux-senegalais: ${TAUX_SENEGALAIS:0.97}
   responsable:
     prenom: Yassarou
     nom: Diallo

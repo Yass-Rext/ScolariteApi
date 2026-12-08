@@ -23,11 +23,14 @@ import java.util.Random;
 public class InitEtudiant implements CommandLineRunner {
 
     private final EtudiantRepository etudiantRepository;
-    @Value("${tests.nbEtudiants}")
+    @Value("${scolarite.generation.nb-etudiants}")
     private Integer nbEtudiantsToCreate;
 
-    private double tauxHomme=0.45;
-    private double tauxSN=0.97;
+    @Value("${scolarite.generation.taux-homme}")
+    private double tauxHomme;
+
+    @Value("${scolarite.generation.taux-senegalais}")
+    private double tauxSenegalais;
 
     @Override
     public void run(String... args) throws Exception {
@@ -58,7 +61,7 @@ public class InitEtudiant implements CommandLineRunner {
         String [] prenomsTab;
         Genre genre;
 
-        if(Math.random()<tauxSN) {
+        if(Math.random()<tauxSenegalais) {
             log.debug("Un senegalais sera créer");
             nomsTab = DataGenUtils.NOMS_SN;
 
