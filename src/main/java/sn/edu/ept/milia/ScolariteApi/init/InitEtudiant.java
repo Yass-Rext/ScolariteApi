@@ -27,6 +27,9 @@ import java.util.Set;
 public class InitEtudiant implements CommandLineRunner {
 
     private static final String DOMAIN = "@ept.edu.sn";
+    private static final String PASSWORD_CHARS =
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    private static final int PASSWORD_LENGTH = 5;
 
     private final EtudiantRepository etudiantRepository;
     private final Set<String> emailsUtilises = new HashSet<>();
@@ -107,6 +110,7 @@ public class InitEtudiant implements CommandLineRunner {
         e.setNom(randomValue(nomsTab));
         e.setGenre(genre);
         e.setEmail(generateEmail(e.getPrenom(), e.getNom()));
+        e.setPassword(generatePassword());
         e.setDateNaissance(randomDateNaissance());
         e.setDateModification(LocalDateTime.now());
         return e;
@@ -123,6 +127,14 @@ public class InitEtudiant implements CommandLineRunner {
         }
         emailsUtilises.add(email);
         return email;
+    }
+
+    private String generatePassword() {
+        StringBuilder sb = new StringBuilder(PASSWORD_LENGTH);
+        for (int i = 0; i < PASSWORD_LENGTH; i++) {
+            sb.append(PASSWORD_CHARS.charAt(random.nextInt(PASSWORD_CHARS.length())));
+        }
+        return sb.toString();
     }
 
     private static String normaliser(String valeur) {
