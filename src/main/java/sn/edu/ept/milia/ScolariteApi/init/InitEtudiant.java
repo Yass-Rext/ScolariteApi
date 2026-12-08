@@ -66,6 +66,7 @@ public class InitEtudiant implements CommandLineRunner {
 
         if(Math.random()<tauxSenegalais) {
             log.debug("Un senegalais sera créer");
+            e.setIsSenegalais(true);
             nomsTab = DataGenUtils.NOMS_SN;
 
             if (Math.random() < tauxHomme) {
@@ -78,11 +79,6 @@ public class InitEtudiant implements CommandLineRunner {
                 genre = Genre.FEMININ;
             }
 
-//            log.debug("prenom: {}", prenom);
-//            log.debug("genre: {}", genre);
-//            e.setPrenom(randomValue(prenomsTab));
-//            e.setNom(randomValue(nomsTab));
-//            e.setGenre(genre);
         }
         else{
             log.debug("Un etranger sera creer");
