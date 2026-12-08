@@ -34,6 +34,11 @@ public class Etudiant {
     )
     private String telephone;
 
+    @Column(unique = true)
+    private String email;
+
+    private String password;
+
     private LocalDate dateNaissance;
 
     private LocalDateTime dateModification;
@@ -49,6 +54,7 @@ public class Etudiant {
                 ", adresse='" + adresse + '\'' +
                 ", genre=" + genre +
                 ", telephone='" + telephone + '\'' +
+                ", email='" + email + '\'' +
                 ", dateNaissance=" + dateNaissance +
                 ", dateModification=" + dateModification +
                 ", isSenegalais=" + isSenegalais +
