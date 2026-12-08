@@ -13,6 +13,7 @@ import sn.edu.ept.milia.ScolariteApi.repositories.EtudiantRepository;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.Random;
 
 @Slf4j
@@ -31,6 +32,8 @@ public class InitEtudiant implements CommandLineRunner {
 
     @Value("${scolarite.generation.taux-senegalais}")
     private double tauxSenegalais;
+
+    private final Random random = new Random();
 
     @Override
     public void run(String... args) throws Exception {
@@ -101,11 +104,20 @@ public class InitEtudiant implements CommandLineRunner {
         e.setPrenom(randomValue(prenomsTab));
         e.setNom(randomValue(nomsTab));
         e.setGenre(genre);
+        e.setDateNaissance(randomDateNaissance());
+        e.setDateModification(LocalDateTime.now());
         return e;
     }
 
+    private LocalDate randomDateNaissance() {
+        LocalDate aujourdHui = LocalDate.now();
+        LocalDate lePlusAge = aujourdHui.minusYears(35);
+        LocalDate lePlusJeune = aujourdHui.minusYears(22);
+        long nbJours = ChronoUnit.DAYS.between(lePlusAge, lePlusJeune);
+        return lePlusAge.plusDays(random.nextLong(nbJours + 1));
+    }
+
     private String randomValue(String[] tab){
-        Random random = new Random();
         int pos = random.nextInt(tab.length);
         return tab[pos];
     }
