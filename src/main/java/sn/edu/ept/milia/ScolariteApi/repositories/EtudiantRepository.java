@@ -4,4 +4,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 
 public interface EtudiantRepository extends JpaRepository<Etudiant,Integer> {
+    boolean existsByEmail(String email);
 }

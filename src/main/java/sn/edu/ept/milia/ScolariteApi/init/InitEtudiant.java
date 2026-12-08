@@ -11,10 +11,13 @@ import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.entities.Genre;
 import sn.edu.ept.milia.ScolariteApi.repositories.EtudiantRepository;
 
+import java.text.Normalizer;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 @Slf4j
 @Profile({"dev", "test"})
@@ -23,7 +26,10 @@ import java.util.Random;
 @RequiredArgsConstructor
 public class InitEtudiant implements CommandLineRunner {
 
+    private static final String DOMAIN = "@ept.edu.sn";
+
     private final EtudiantRepository etudiantRepository;
+    private final Set<String> emailsUtilises = new HashSet<>();
     @Value("${scolarite.generation.nb-etudiants}")
     private Integer nbEtudiantsToCreate;
 
@@ -100,9 +106,30 @@ public class InitEtudiant implements CommandLineRunner {
         e.setPrenom(randomValue(prenomsTab));
         e.setNom(randomValue(nomsTab));
         e.setGenre(genre);
+        e.setEmail(generateEmail(e.getPrenom(), e.getNom()));
         e.setDateNaissance(randomDateNaissance());
         e.setDateModification(LocalDateTime.now());
         return e;
+    }
+
+    private String generateEmail(String prenom, String nom) {
+        String base = normaliser(prenom.substring(0, 1) + nom);
+        String email = base + DOMAIN;
+
+        int suffixe = 1;
+        while (emailsUtilises.contains(email) || etudiantRepository.existsByEmail(email)) {
+            email = base + suffixe + DOMAIN;
+            suffixe++;
+        }
+        emailsUtilises.add(email);
+        return email;
+    }
+
+    private static String normaliser(String valeur) {
+        return Normalizer.normalize(valeur, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .replaceAll("[^a-zA-Z0-9]", "")
+                .toLowerCase();
     }
 
     private LocalDate randomDateNaissance() {
